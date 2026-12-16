@@ -32,6 +32,25 @@ int main(int argc, char **argv) {
     // Get the rank of the process
     MPI_Comm_rank(MPI_COMM_WORLD, &World_rank);
 
+    //**********************************************WORK***************************************************
+
+    // Debbuging: check the processes---------------------CHECKED
+    /*
+    std::cout << "Process " << World_rank << " is working, and the size of the world is " << World_size << std::endl;
+    */
+
+    // Debbuging: check printArray method---------------------CHECKED
+    /*
+    int size = 5;
+    char arr[size] = {'a','b','c','d','e'};
+    if (World_rank == 0) {
+        printArray(arr, size);
+    }*/
+
+    
+
+    //**********************************************DONE***************************************************
+
     //finalize the MPI environment
     MPI_Finalize();
     // Return 0 to indicate successful execution
