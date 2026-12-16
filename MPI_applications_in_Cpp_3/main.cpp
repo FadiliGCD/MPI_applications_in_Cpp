@@ -1,6 +1,7 @@
 #include <iostream>
 #include <mpi.h>
 #include <string>
+//#include <bits/stdc++.h> // for abs()
 
 /* ----------------Student Details-----------------
 
@@ -14,12 +15,50 @@ Student ID : 3089448
 int World_rank, World_size;
 
 // Helper method: Print an array (by looping through it)
-void printArray(char *arr, int size) {
+void printArray(int arr[], int size) {
     for (int i = 0; i < size; i++) {
         std::cout << arr[i] << " ";
     }
     std::cout << std::endl;
 }
+
+// Helper method: decode a block of 2 
+/*explaination= takes 2 ints (traits them as a vector "block of 2 int") then takes in a matrix of 2x2, multplies them and mod by 26.
+return = decodedBlock = (block*matrix) mod 26 //matrix is an invese
+*/
+void decodeBlock(int block[2], int invMatrix[2][2], int decodedBlock[2]) {
+    for (int i = 0; i < 2; i++) {
+        decodedBlock[i] = 0;
+        for (int j = 0; j < 2; j++) {
+            decodedBlock[i] += block[j] * invMatrix[i][j];
+        }
+        // for it to work for both positive and negative numbers
+        decodedBlock[i] = ((decodedBlock[i] % 26) + 26) % 26; 
+    }
+
+}
+
+// Helper method: calculateInvDeterminant() ; calculate the determinant of a 2*2 matrix and return its modular inverse mod 26
+int calculateInvDeterminant(int matrix[2][2]){
+    //calculating determinant modulo 26
+    int det = (matrix[0][0] * matrix[1][1]) - (matrix[0][1] * matrix[1][0]); // det == determinant ; invDet == inverse determinant/ modulat inverse
+    det = ((det % 26) + 26) % 26;
+    // planting the table
+    int tableDet[12] = {1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25};
+    int tableInvDet[12] = {1, 9, 21, 15, 3, 19, 7, 23, 11, 5, 17, 25};
+    // looping throut the det good possibalities and giving invDet it's corresponding value
+    for (int i=0; i<12 ; i++){
+        if (det == tableDet[i]){
+            int invDet = tableInvDet[i];
+            return invDet;
+        }
+    }
+    //if invDet wasn't found
+    std::cout << "the determinant has no modulate inverse" << std::endl;
+    return -1;
+        
+}
+
 
 
 // Main method
@@ -47,7 +86,27 @@ int main(int argc, char **argv) {
         printArray(arr, size);
     }*/
 
-    
+    // Debbuging: check decodeBlock method---------------------CHECKED
+    /*
+    int block[2] = {1, 2};
+    int invMatrix[2][2] = {{1, 2}, {3, 4}};
+    int decodedBlock[2];
+    if(World_rank == 0) {
+        decodeBlock(block, invMatrix, decodedBlock);
+        std::cout << "Decoded Block: ";
+        printArray((int*)decodedBlock, 2);
+    }
+    */
+
+    // Debbugging: check calculateInvDeterminant method---------------------CHECKED
+    /*
+    int matrix[2][2] = {{3, 2}, {1, 3}};
+    if(World_rank == 0) {
+        int invDet = calculateInvDeterminant(matrix);
+        std::cout << "Inverse Determinant: " << invDet << std::endl;
+    }*/
+
+
 
     //**********************************************DONE***************************************************
 
@@ -65,3 +124,4 @@ Core(s) : 8
 Socket(s) : 1
 Memory : 15Gb 
 */
+

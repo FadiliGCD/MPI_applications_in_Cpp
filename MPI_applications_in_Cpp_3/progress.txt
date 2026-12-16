@@ -1,0 +1,31 @@
+-------------------How I worked my way through this assignment-------------------
+
+1)
+included basic libraries: mpi.h iostream string 
+
+2)
+comment: student details(Top) & machine details(bottom)
+
+3)
+declared global variables rank and size
+
+4)
+main fonction skeleton; init-->size-->rank-->finalize-->return
+
+5)
+helper method printarray; simple for loop throught the taken arr and std::cout each char
+
+6)
+debbuging; checking all process work with an std::cout; checking printarray() method work by calling it inside main
+
+7)
+helper method: decode a block takes in a block of 2 multiplies it by a 2*2 matrix then mod 26 (negative and positive)
+
+8)
+debbging: checking decode a block method work
+
+9)
+helper method calculateInvDeterminant()
+
+10)
+debbuging: check calculateInvDeterminant() method work
