@@ -51,6 +51,7 @@ int calculateInvDeterminant(int matrix[2][2]){
         if (det == tableDet[i]){
             int invDet = tableInvDet[i];
             return invDet;
+            //std::cout << "the determinant has a modulate inverse and it's : " << invDet << std::endl;
         }
     }
     //if invDet wasn't found
