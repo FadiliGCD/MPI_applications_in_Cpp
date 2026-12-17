@@ -60,6 +60,22 @@ int calculateInvDeterminant(int matrix[2][2]){
         
 }
 
+// helper method: calculateInverse() ; calculate the modulo inverse of a 2*2 matrix and return it
+
+/*void calculateInverse(int matrix[2][2]){
+    //check matrix is not non-invertible
+    int nullmatrix[2][2] = {{0, 0}, {0, 0}};
+    if (matrix == nullmatrix){
+        std::cout << "the matrix is non-invertible" << std::endl;
+        return;
+    }
+    //calculate the inverse
+    int inv = 1 / ((matrix[0][0]*matrix[1][1])-(matrix[0][1]*matrix[1][0]));
+    //modulo 26
+    inv = ((inv % 26) + 26) % 26;
+
+}*/
+
 
 
 // Main method
